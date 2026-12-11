@@ -8,7 +8,7 @@ import { toast } from '@/components/liquid-glass/glass-toast'
 
 import { pad2, type PhotoMeta, type Series } from '@/app/data'
 import { replace, up } from '@/app/router'
-import { TINT } from '@/app/glass'
+import { refreshGlass, TINT } from '@/app/glass'
 
 const ROWS: [keyof PhotoMeta, string][] = [
   ['camera', 'Camera'],
@@ -51,16 +51,34 @@ export function Photo({ series, n }: { series: Series; n: number }) {
   const photo = series.photos[i]
   const [ready, setReady] = useState(false)
   const imgRef = useRef<HTMLImageElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  // The glass over the photo is told once the picture behind it has changed and come to rest.
+  const refresh = useCallback(() => refreshGlass(stageRef.current), [])
+  const later = useRef(0)
+  const refreshAfter = useCallback(
+    (ms: number) => {
+      clearTimeout(later.current)
+      later.current = window.setTimeout(refresh, ms)
+    },
+    [refresh],
+  )
+  useEffect(() => () => clearTimeout(later.current), [])
   // A photo already in the cache may finish before its load handler is attached.
   useEffect(() => {
     if (imgRef.current?.complete && imgRef.current.naturalWidth) setReady(true)
   }, [photo.url])
+  // A fallback for when no fade runs (reduced motion, or a transition the browser skipped).
+  useEffect(() => {
+    if (ready) refreshAfter(400)
+  }, [ready, photo.url, refreshAfter])
   const [infoOpen, setInfoOpen] = useState(false)
   // A tap on the photo hides everything over it (the header, the name, the toolbar) and the next brings it back.
   const [chrome, setChrome] = useState(true)
   useEffect(() => {
     document.documentElement.classList.toggle('chrome-hidden', !chrome)
-  }, [chrome])
+    // Hidden, the glass drew nothing; back in sight, it looks at the photo again once it has faded in.
+    if (chrome) refreshAfter(350)
+  }, [chrome, refreshAfter])
   useEffect(() => () => document.documentElement.classList.remove('chrome-hidden'), [])
 
   const step = useCallback(
@@ -128,6 +146,7 @@ export function Photo({ series, n }: { series: Series; n: number }) {
   return (
     <main className="animate-page-in fixed inset-0 flex flex-col">
       <div
+        ref={stageRef}
         className="relative flex min-h-0 flex-1 cursor-pointer touch-pan-y items-center justify-center"
         onTouchStart={(e) => {
           const p = e.touches[0]
@@ -159,6 +178,8 @@ export function Photo({ series, n }: { series: Series; n: number }) {
           alt={photo.label}
           draggable={false}
           onLoad={() => setReady(true)}
+          // The new photo has faded in: the glass over it takes it in. (Without the fade, a moment after it shows.)
+          onTransitionEnd={(e) => e.propertyName === 'opacity' && ready && refresh()}
           className={`block max-h-full max-w-full object-contain select-none transition-opacity duration-300 motion-reduce:transition-none ${ready ? 'opacity-100' : 'opacity-0'}`}
         />
       </div>
@@ -203,7 +224,15 @@ export function Photo({ series, n }: { series: Series; n: number }) {
             </GlassButtonGroup>
           </GlassButtonGroup>
 
-          <GlassPopover open={infoOpen} onOpenChange={setInfoOpen} from="top">
+          <GlassPopover
+            open={infoOpen}
+            onOpenChange={(open) => {
+              setInfoOpen(open)
+              // Folded back into its button, the glass reads the photo again instead of the surface it just was.
+              if (!open) refreshAfter(700)
+            }}
+            from="top"
+          >
             <GlassPopoverTrigger aria-label="Photo details" className="w-12 px-0">
               <HugeiconsIcon icon={InformationCircleIcon} />
             </GlassPopoverTrigger>
