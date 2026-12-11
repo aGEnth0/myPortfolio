@@ -21,7 +21,7 @@ export function Header({ series, route }: { series: Series[]; route: Route }) {
     {route.view === 'series' && (
       <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-30 h-[calc(max(16px,env(safe-area-inset-top))+72px)] bg-linear-to-b from-bg/85 via-bg/40 to-transparent" />
     )}
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-4 px-[var(--gutter)] pt-[max(16px,env(safe-area-inset-top))]">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 transition-[opacity,visibility] duration-300 ease-out in-[.chrome-hidden]:invisible in-[.chrome-hidden]:opacity-0 motion-reduce:transition-none flex items-center justify-between gap-4 px-[var(--gutter)] pt-[max(16px,env(safe-area-inset-top))]">
       <a
         href="#"
         onClick={(e) => {

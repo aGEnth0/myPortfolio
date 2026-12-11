@@ -36,6 +36,10 @@ async function copy(text: string) {
   }
 }
 
+/** Controls over the photo fade out; once out of sight they cannot be pressed or focused (visibility flips at the end of the fade). */
+const FADE = 'transition-[opacity,visibility] duration-300 ease-out motion-reduce:transition-none'
+const HIDDEN = 'invisible opacity-0'
+
 const metaLine = (m: PhotoMeta | null) => (m ? [m.camera, m.focal, m.aperture, m.shutter, m.iso].filter(Boolean).join('  ·  ') : '')
 
 // The photograph as large as the screen allows, and one floating 48 px row of glass under it:
@@ -52,6 +56,12 @@ export function Photo({ series, n }: { series: Series; n: number }) {
     if (imgRef.current?.complete && imgRef.current.naturalWidth) setReady(true)
   }, [photo.url])
   const [infoOpen, setInfoOpen] = useState(false)
+  // A tap on the photo hides everything over it (the header, the name, the toolbar) and the next brings it back.
+  const [chrome, setChrome] = useState(true)
+  useEffect(() => {
+    document.documentElement.classList.toggle('chrome-hidden', !chrome)
+  }, [chrome])
+  useEffect(() => () => document.documentElement.classList.remove('chrome-hidden'), [])
 
   const step = useCallback(
     (d: number) => {
@@ -68,6 +78,8 @@ export function Photo({ series, n }: { series: Series; n: number }) {
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || infoOpen) return
+      // The keyboard needs the controls: Tab shows them again.
+      if (e.key === 'Tab') return setChrome(true)
       const t = e.target as HTMLElement | null
       if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return
       // Inside the toolbar the arrow keys move between its buttons; Escape still goes back.
@@ -91,6 +103,7 @@ export function Photo({ series, n }: { series: Series; n: number }) {
 
   // Swipe.
   const touch = useRef<{ x: number; y: number; t: number } | null>(null)
+  const tappedAt = useRef(0)
 
   const share = async () => {
     const url = location.href
@@ -115,7 +128,7 @@ export function Photo({ series, n }: { series: Series; n: number }) {
   return (
     <main className="animate-page-in fixed inset-0 flex flex-col">
       <div
-        className="relative flex min-h-0 flex-1 touch-pan-y items-center justify-center px-[var(--gutter)] pt-[calc(max(16px,env(safe-area-inset-top))+48px+20px)] pb-[calc(max(20px,env(safe-area-inset-bottom)+12px)+48px+44px)]"
+        className="relative flex min-h-0 flex-1 cursor-pointer touch-pan-y items-center justify-center"
         onTouchStart={(e) => {
           const p = e.touches[0]
           touch.current = { x: p.clientX, y: p.clientY, t: Date.now() }
@@ -128,6 +141,15 @@ export function Photo({ series, n }: { series: Series; n: number }) {
           const dx = p.clientX - s.x
           const dy = p.clientY - s.y
           if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - s.t < 700) step(dx < 0 ? 1 : -1)
+          // A tap is read here, not from the click: browsers drop the click of a tap that follows a swipe.
+          else if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && Date.now() - s.t < 500) {
+            tappedAt.current = Date.now()
+            setChrome((v) => !v)
+          }
+        }}
+        onClick={() => {
+          // The mouse; the click a tap sends after its touch was already handled above.
+          if (Date.now() - tappedAt.current > 800) setChrome((v) => !v)
         }}
       >
         <img
@@ -141,15 +163,20 @@ export function Photo({ series, n }: { series: Series; n: number }) {
         />
       </div>
 
-      {/* Under the photo: its name, and its exposure on a wide screen. */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(max(20px,env(safe-area-inset-bottom)+12px)+48px+12px)] flex justify-center px-[var(--gutter)]">
-        <p className="truncate text-center text-[12px] tracking-[0.06em] text-muted">
-          <span className="font-medium text-ink">{series.title}</span>
+      {/* Over the photo: soft shades at the top and bottom keep the header, the name and the toolbar
+          readable on a bright sky. They are plain gradients, so the glass sees them too. All of it
+          fades out together on a tap. */}
+      <div aria-hidden className={`pointer-events-none fixed inset-x-0 top-0 h-32 bg-linear-to-b from-black/45 to-transparent ${FADE} ${chrome ? '' : HIDDEN}`} />
+      <div aria-hidden className={`pointer-events-none fixed inset-x-0 bottom-0 h-44 bg-linear-to-t from-black/55 to-transparent ${FADE} ${chrome ? '' : HIDDEN}`} />
+
+      <div className={`pointer-events-none fixed inset-x-0 bottom-[calc(max(20px,env(safe-area-inset-bottom)+12px)+48px+12px)] flex justify-center px-[var(--gutter)] ${FADE} ${chrome ? '' : HIDDEN}`}>
+        <p className="truncate text-center text-[12px] tracking-[0.06em] text-white/70 [text-shadow:0_1px_8px_rgba(0,0,0,.6)]">
+          <span className="font-medium text-white">{series.title}</span>
           <span className="hidden md:inline">{metaLine(m) && <>{'  —  '}{metaLine(m)}</>}</span>
         </p>
       </div>
 
-      <div className="fixed inset-x-0 bottom-[max(20px,calc(env(safe-area-inset-bottom)+12px))] z-30 flex justify-center px-3">
+      <div className={`fixed inset-x-0 bottom-[max(20px,calc(env(safe-area-inset-bottom)+12px))] z-30 flex justify-center px-3 ${FADE} ${chrome ? '' : HIDDEN}`}>
         <div className="flex items-center gap-2">
           <GlassButtonGroup aria-label="Photo" size="lg">
             <GlassButtonGroup material="clear" tint={TINT.chrome}>
