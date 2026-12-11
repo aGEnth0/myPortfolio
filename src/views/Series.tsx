@@ -6,6 +6,7 @@ import { GlassButton, GlassTabs } from '@/components/liquid-glass'
 
 import { cameraOf, type Series as SeriesT } from '@/app/data'
 import { go, home, href } from '@/app/router'
+import { TINT } from '@/app/glass'
 
 type Layout = 'grid' | 'large'
 
@@ -169,7 +170,7 @@ export function Series({ series, all }: { series: SeriesT; all: SeriesT[] }) {
 
         {/* One 40 px row: the way back on the leading edge, the layout on the trailing one. */}
         <div className="mt-7 flex items-center justify-between gap-4">
-          <GlassButton icon={<HugeiconsIcon icon={ArrowLeft02Icon} />} iconPosition="start" onClick={() => home(series.id)}>
+          <GlassButton tint={TINT.chrome} icon={<HugeiconsIcon icon={ArrowLeft02Icon} />} iconPosition="start" onClick={() => home(series.id)}>
             All series
           </GlassButton>
           <GlassTabs
@@ -210,7 +211,7 @@ export function Series({ series, all }: { series: SeriesT; all: SeriesT[] }) {
               <span className="block text-[12px] font-medium tracking-[0.18em] text-white/70 uppercase">Next series</span>
               <span className="mt-1 block text-[clamp(32px,5vw,64px)] leading-none font-semibold tracking-[-0.03em] text-white">{next.title}</span>
             </span>
-            <GlassButton asChild size="lg" tint={0.25} icon={<HugeiconsIcon icon={ArrowRight02Icon} />}>
+            <GlassButton asChild size="lg" tint={TINT.overPhoto} icon={<HugeiconsIcon icon={ArrowRight02Icon} />}>
               <span>Open</span>
             </GlassButton>
           </span>

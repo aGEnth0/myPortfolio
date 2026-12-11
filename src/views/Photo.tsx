@@ -8,6 +8,7 @@ import { toast } from '@/components/liquid-glass/glass-toast'
 
 import { pad2, type PhotoMeta, type Series } from '@/app/data'
 import { replace, up } from '@/app/router'
+import { TINT } from '@/app/glass'
 
 const ROWS: [keyof PhotoMeta, string][] = [
   ['camera', 'Camera'],
@@ -151,12 +152,12 @@ export function Photo({ series, n }: { series: Series; n: number }) {
       <div className="fixed inset-x-0 bottom-[max(20px,calc(env(safe-area-inset-bottom)+12px))] z-30 flex justify-center px-3">
         <div className="flex items-center gap-2">
           <GlassButtonGroup aria-label="Photo" size="lg">
-            <GlassButtonGroup material="clear">
+            <GlassButtonGroup material="clear" tint={TINT.chrome}>
               <GlassButtonGroupItem reveal="All photos" onClick={back}>
                 <HugeiconsIcon icon={GridViewIcon} />
               </GlassButtonGroupItem>
             </GlassButtonGroup>
-            <GlassButtonGroup material="clear">
+            <GlassButtonGroup material="clear" tint={TINT.chrome}>
               <GlassButtonGroupItem aria-label="Previous photo" disabled={i === 0} onClick={() => step(-1)} className="px-0">
                 <HugeiconsIcon icon={ArrowLeft01Icon} />
               </GlassButtonGroupItem>
@@ -168,7 +169,7 @@ export function Photo({ series, n }: { series: Series; n: number }) {
                 <HugeiconsIcon icon={ArrowRight01Icon} />
               </GlassButtonGroupItem>
             </GlassButtonGroup>
-            <GlassButtonGroup material="clear">
+            <GlassButtonGroup material="clear" tint={TINT.chrome}>
               <GlassButtonGroupItem aria-label="Share" onClick={share} className="px-0">
                 <HugeiconsIcon icon={Share08Icon} />
               </GlassButtonGroupItem>
