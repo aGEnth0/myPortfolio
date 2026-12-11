@@ -8,6 +8,7 @@ import { Series } from '@/views/Series'
 
 import { loadSeries } from './data'
 import { Header } from './Header'
+import { TINT } from './glass'
 import { replace, useRoute } from './router'
 
 export function App() {
@@ -37,7 +38,7 @@ export function App() {
       ) : (
         <Photo series={current} n={route.n} />
       )}
-      <GlassToaster side="top" align="center" aria-label="Notifications" />
+      <GlassToaster tint={TINT.surface} side="top" align="center" aria-label="Notifications" />
     </>
   )
 }

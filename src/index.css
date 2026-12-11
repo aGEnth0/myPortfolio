@@ -35,6 +35,13 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* #root and the home page's wrapper hold only fixed layers, so they have no height of their own.
+   The glass paints its backdrop from the DOM and passes over empty boxes without looking inside;
+   with no box of their own, it walks straight through to the photographs. */
+#root {
+  display: contents;
+}
+
 html.lock,
 html.lock body {
   overflow: hidden;

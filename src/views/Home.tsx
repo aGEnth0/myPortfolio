@@ -6,6 +6,7 @@ import { GlassButton } from '@/components/liquid-glass'
 
 import { pad2, type Series } from '@/app/data'
 import { go, replace } from '@/app/router'
+import { TINT } from '@/app/glass'
 
 // One series per screen, the cover filling it. The scroll snaps from one to the next; the
 // caption, the glass button and the counter stand over the photograph, so the button's clear
@@ -51,7 +52,7 @@ export function Home({ series, startId }: { series: Series[]; startId: string })
   if (!items.length) return <p className="p-[var(--gutter)] pt-32 text-muted">No series yet. Add one in content/series.js.</p>
 
   return (
-    <div className="relative">
+    <div className="contents">
       <div
         id="home-scroller"
         ref={scroller}
@@ -91,7 +92,7 @@ export function Home({ series, startId }: { series: Series[]; startId: string })
                   {s.year && <span className="ml-[0.18em] align-top text-[0.42em] font-medium tracking-[-0.01em] text-white/75">{s.year}</span>}
                 </h2>
                 <div className="mt-6">
-                  <GlassButton size="lg" tint={0.25} icon={<HugeiconsIcon icon={ArrowRight02Icon} />} onClick={() => open(s)} aria-label={`View series: ${s.title}`}>
+                  <GlassButton size="lg" tint={TINT.overPhoto} icon={<HugeiconsIcon icon={ArrowRight02Icon} />} onClick={() => open(s)} aria-label={`View series: ${s.title}`}>
                     View series
                   </GlassButton>
                 </div>

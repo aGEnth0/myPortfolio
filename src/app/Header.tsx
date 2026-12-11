@@ -6,6 +6,7 @@ import { GlassMenu, GlassMenuContent, GlassMenuGroup, GlassMenuLabel, GlassMenuR
 
 import type { Series } from './data'
 import { go, home, type Route } from './router'
+import { TINT } from './glass'
 
 export const IG_URL = 'https://www.instagram.com/chnghnjn/'
 
@@ -18,9 +19,9 @@ export function Header({ series, route }: { series: Series[]; route: Route }) {
     <>
     {/* Over the scrolling grid, a fade under the row keeps the name readable; the glass sees it too. */}
     {route.view === 'series' && (
-      <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-30 h-[calc(max(16px,env(safe-area-inset-top))+88px)] bg-linear-to-b from-bg via-bg/80 to-transparent" />
+      <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-30 h-[calc(max(16px,env(safe-area-inset-top))+72px)] bg-linear-to-b from-bg/85 via-bg/40 to-transparent" />
     )}
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-4 px-[var(--gutter)] pt-[max(16px,env(safe-area-inset-top))]">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 transition-[opacity,visibility] duration-300 ease-out in-[.chrome-hidden]:invisible in-[.chrome-hidden]:opacity-0 motion-reduce:transition-none flex items-center justify-between gap-4 px-[var(--gutter)] pt-[max(16px,env(safe-area-inset-top))]">
       <a
         href="#"
         onClick={(e) => {
@@ -53,7 +54,7 @@ export function Header({ series, route }: { series: Series[]; route: Route }) {
             </GlassMenuGroup>
           </GlassMenuContent>
         </GlassMenu>
-        <GlassButton asChild size="lg" aria-label="Instagram" className="w-12 !px-0">
+        <GlassButton asChild size="lg" tint={TINT.chrome} aria-label="Instagram" className="w-12 !px-0">
           <a href={IG_URL} target="_blank" rel="noopener noreferrer">
             <HugeiconsIcon icon={InstagramIcon} />
           </a>
