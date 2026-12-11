@@ -9,3 +9,17 @@ export const TINT = {
   /** Toasts carry text, so they keep a little more tone to stay readable. */
   surface: 0.4,
 } as const
+
+/**
+ * Tells the glass that what lies behind it has changed in place (a new photograph under the
+ * toolbar). Glass at rest keeps the picture of the page it took last, and only takes another
+ * when the page tells it something moved: a scroll is how it hears that. So this sends the
+ * two scroll events the kit listens for, without moving anything:
+ * - on the body, which holds every glass: each one takes a new picture of what is behind it;
+ * - on `beside` (the photo), which holds none of them: the rims take again what they mirror
+ *   of it, once it has been still for a moment.
+ */
+export function refreshGlass(beside?: Element | null) {
+  document.body.dispatchEvent(new Event('scroll'))
+  beside?.dispatchEvent(new Event('scroll'))
+}
