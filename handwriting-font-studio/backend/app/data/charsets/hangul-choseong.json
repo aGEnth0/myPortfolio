@@ -1,0 +1,14 @@
+{
+  "id": "hangul-choseong",
+  "name": "한글 초성 기본형",
+  "order": 10,
+  "default": true,
+  "category": "hangul-jamo",
+  "position": "choseong",
+  "glyphIdPrefix": "CHO",
+  "description": "초성 19자를 칸 전체에 크게 쓴 기본 형태.",
+  "jamo": {
+    "position": "choseong",
+    "form": "base"
+  }
+}

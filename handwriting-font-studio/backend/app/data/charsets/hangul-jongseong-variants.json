@@ -1,0 +1,14 @@
+{
+  "id": "hangul-jongseong-variants",
+  "name": "종성 위치별 형태",
+  "order": 22,
+  "default": true,
+  "category": "hangul-jamo",
+  "position": "jongseong",
+  "glyphIdPrefix": "JONG",
+  "description": "앞 모음 모양에 따라 달라지는 받침 3가지 형태.",
+  "jamo": {
+    "position": "jongseong",
+    "form": "variants"
+  }
+}

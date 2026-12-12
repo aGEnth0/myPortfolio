@@ -1,0 +1,14 @@
+{
+  "id": "hangul-jongseong",
+  "name": "한글 종성 기본형",
+  "order": 12,
+  "default": true,
+  "category": "hangul-jamo",
+  "position": "jongseong",
+  "glyphIdPrefix": "JONG",
+  "description": "종성(받침) 27자의 기본 형태.",
+  "jamo": {
+    "position": "jongseong",
+    "form": "base"
+  }
+}

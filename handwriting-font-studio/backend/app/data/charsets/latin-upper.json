@@ -1,0 +1,16 @@
+{
+  "id": "latin-upper",
+  "name": "영어 대문자",
+  "order": 50,
+  "default": true,
+  "category": "latin",
+  "position": "none",
+  "glyphIdPrefix": "LAT",
+  "description": "A–Z",
+  "ranges": [
+    [
+      "0041",
+      "005A"
+    ]
+  ]
+}

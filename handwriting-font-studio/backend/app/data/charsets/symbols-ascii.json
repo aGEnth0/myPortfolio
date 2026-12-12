@@ -1,0 +1,28 @@
+{
+  "id": "symbols-ascii",
+  "name": "ASCII 기호",
+  "order": 70,
+  "default": true,
+  "category": "symbol",
+  "position": "none",
+  "glyphIdPrefix": "SYM",
+  "description": "키보드로 입력하는 출력 가능 기호 32자 (공백 제외).",
+  "ranges": [
+    [
+      "0021",
+      "002F"
+    ],
+    [
+      "003A",
+      "0040"
+    ],
+    [
+      "005B",
+      "0060"
+    ],
+    [
+      "007B",
+      "007E"
+    ]
+  ]
+}

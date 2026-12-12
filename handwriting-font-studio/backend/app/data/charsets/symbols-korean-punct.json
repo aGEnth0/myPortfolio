@@ -1,0 +1,11 @@
+{
+  "id": "symbols-korean-punct",
+  "name": "한글 문장부호",
+  "order": 71,
+  "default": true,
+  "category": "symbol",
+  "position": "none",
+  "glyphIdPrefix": "SYM",
+  "description": "가운뎃점, 줄임표, 낫표, 화살괄호, 둥근 따옴표 등.",
+  "characters": "·…‥「」『』〈〉《》【】〔〕‘’“”※〃～"
+}

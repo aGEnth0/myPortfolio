@@ -1,0 +1,14 @@
+{
+  "id": "hangul-choseong-variants",
+  "name": "초성 위치별 형태",
+  "order": 20,
+  "default": true,
+  "category": "hangul-jamo",
+  "position": "choseong",
+  "glyphIdPrefix": "CHO",
+  "description": "모음 모양(세로·가로·복합)과 받침 유무에 따라 크기와 자리가 달라지는 초성 6가지 형태.",
+  "jamo": {
+    "position": "choseong",
+    "form": "variants"
+  }
+}

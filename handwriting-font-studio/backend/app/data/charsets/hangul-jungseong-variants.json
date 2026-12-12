@@ -1,0 +1,14 @@
+{
+  "id": "hangul-jungseong-variants",
+  "name": "중성 위치별 형태",
+  "order": 21,
+  "default": true,
+  "category": "hangul-jamo",
+  "position": "jungseong",
+  "glyphIdPrefix": "JUNG",
+  "description": "받침이 있을 때 짧아지는 모음 형태.",
+  "jamo": {
+    "position": "jungseong",
+    "form": "variants"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "symbols-math",
+  "name": "수학 기호",
+  "order": 72,
+  "default": false,
+  "category": "symbol",
+  "position": "none",
+  "glyphIdPrefix": "SYM",
+  "description": "자주 쓰는 수학 기호.",
+  "characters": "±×÷≠≤≥≈∞√°∑∫∂∴∵‰"
+}

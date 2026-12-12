@@ -1,0 +1,64 @@
+{
+  "$comment": "Positional forms of Hangul jamo. A syllable's jamo change size and place with the vowel's shape and with whether there is a final consonant, so each jamo is collected once per form. 'region' is where the jamo sits inside the square writing box, as fractions of the box (x, y from the top-left, w, h); the template draws it as a light guide. 'example' names the syllable printed next to the box so the writer sees the context: 'self' is the jamo being collected, any other value is a compatibility jamo, null means no final.",
+  "representative": {
+    "vertical": "ㅏ",
+    "horizontal": "ㅗ",
+    "compound": "ㅘ",
+    "final": "ㄴ",
+    "initial": "ㅇ"
+  },
+  "vowelClasses": {
+    "vertical": "세로 모음 (ㅏ ㅓ ㅣ …)",
+    "horizontal": "가로 모음 (ㅗ ㅜ ㅡ …)",
+    "compound": "복합 모음 (ㅘ ㅝ ㅢ …)"
+  },
+  "variants": {
+    "choseong": [
+      { "id": "V1", "label": "세로 모음 · 받침 없음", "vowelClass": "vertical", "final": false,
+        "region": { "x": 0.06, "y": 0.12, "w": 0.52, "h": 0.76 },
+        "example": { "choseong": "self", "jungseong": "ㅏ", "jongseong": null } },
+      { "id": "V2", "label": "가로 모음 · 받침 없음", "vowelClass": "horizontal", "final": false,
+        "region": { "x": 0.2, "y": 0.06, "w": 0.6, "h": 0.48 },
+        "example": { "choseong": "self", "jungseong": "ㅗ", "jongseong": null } },
+      { "id": "V3", "label": "복합 모음 · 받침 없음", "vowelClass": "compound", "final": false,
+        "region": { "x": 0.08, "y": 0.06, "w": 0.5, "h": 0.48 },
+        "example": { "choseong": "self", "jungseong": "ㅘ", "jongseong": null } },
+      { "id": "V4", "label": "세로 모음 · 받침 있음", "vowelClass": "vertical", "final": true,
+        "region": { "x": 0.06, "y": 0.05, "w": 0.52, "h": 0.5 },
+        "example": { "choseong": "self", "jungseong": "ㅏ", "jongseong": "ㄴ" } },
+      { "id": "V5", "label": "가로 모음 · 받침 있음", "vowelClass": "horizontal", "final": true,
+        "region": { "x": 0.22, "y": 0.04, "w": 0.56, "h": 0.34 },
+        "example": { "choseong": "self", "jungseong": "ㅗ", "jongseong": "ㄴ" } },
+      { "id": "V6", "label": "복합 모음 · 받침 있음", "vowelClass": "compound", "final": true,
+        "region": { "x": 0.08, "y": 0.04, "w": 0.48, "h": 0.36 },
+        "example": { "choseong": "self", "jungseong": "ㅘ", "jongseong": "ㄴ" } }
+    ],
+    "jungseong": [
+      { "id": "V1", "label": "받침 없음", "final": false,
+        "regionByClass": {
+          "vertical": { "x": 0.56, "y": 0.05, "w": 0.38, "h": 0.9 },
+          "horizontal": { "x": 0.06, "y": 0.5, "w": 0.88, "h": 0.44 },
+          "compound": { "x": 0.06, "y": 0.05, "w": 0.88, "h": 0.9 }
+        },
+        "example": { "choseong": "ㅇ", "jungseong": "self", "jongseong": null } },
+      { "id": "V2", "label": "받침 있음", "final": true,
+        "regionByClass": {
+          "vertical": { "x": 0.56, "y": 0.04, "w": 0.38, "h": 0.58 },
+          "horizontal": { "x": 0.06, "y": 0.34, "w": 0.88, "h": 0.28 },
+          "compound": { "x": 0.06, "y": 0.04, "w": 0.88, "h": 0.6 }
+        },
+        "example": { "choseong": "ㅇ", "jungseong": "self", "jongseong": "ㄴ" } }
+    ],
+    "jongseong": [
+      { "id": "V1", "label": "세로 모음 뒤", "vowelClass": "vertical",
+        "region": { "x": 0.14, "y": 0.6, "w": 0.72, "h": 0.36 },
+        "example": { "choseong": "ㅇ", "jungseong": "ㅏ", "jongseong": "self" } },
+      { "id": "V2", "label": "가로 모음 뒤", "vowelClass": "horizontal",
+        "region": { "x": 0.2, "y": 0.66, "w": 0.6, "h": 0.3 },
+        "example": { "choseong": "ㅇ", "jungseong": "ㅗ", "jongseong": "self" } },
+      { "id": "V3", "label": "복합 모음 뒤", "vowelClass": "compound",
+        "region": { "x": 0.14, "y": 0.68, "w": 0.72, "h": 0.28 },
+        "example": { "choseong": "ㅇ", "jungseong": "ㅘ", "jongseong": "self" } }
+    ]
+  }
+}

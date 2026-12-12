@@ -1,0 +1,16 @@
+{
+  "id": "digits",
+  "name": "숫자",
+  "order": 60,
+  "default": true,
+  "category": "digit",
+  "position": "none",
+  "glyphIdPrefix": "DIG",
+  "description": "0–9",
+  "ranges": [
+    [
+      "0030",
+      "0039"
+    ]
+  ]
+}

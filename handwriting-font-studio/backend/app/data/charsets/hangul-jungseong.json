@@ -1,0 +1,14 @@
+{
+  "id": "hangul-jungseong",
+  "name": "한글 중성 기본형",
+  "order": 11,
+  "default": true,
+  "category": "hangul-jamo",
+  "position": "jungseong",
+  "glyphIdPrefix": "JUNG",
+  "description": "중성(모음) 21자의 기본 형태.",
+  "jamo": {
+    "position": "jungseong",
+    "form": "base"
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "$comment": "Modern Hangul jamo. 'codepoint' is the conjoining jamo (U+1100 block) used as the glyph's Unicode; 'compat' is the standalone Hangul Compatibility Jamo shown to people. 'index' is the order used by the Unicode syllable formula AC00 + (cho*21 + jung)*28 + jong, where jong index 0 means no final and final N here is index N+1.",
+  "choseong": [
+    {
+      "index": 0,
+      "compat": "ㄱ",
+      "compatCodepoint": "3131",
+      "codepoint": "1100",
+      "name": "HANGUL CHOSEONG KIYEOK"
+    },
+    {
+      "index": 1,
+      "compat": "ㄲ",
+      "compatCodepoint": "3132",
+      "codepoint": "1101",
+      "name": "HANGUL CHOSEONG SSANGKIYEOK"
+    },
+    {
+      "index": 2,
+      "compat": "ㄴ",
+      "compatCodepoint": "3134",
+      "codepoint": "1102",
+      "name": "HANGUL CHOSEONG NIEUN"
+    },
+    {
+      "index": 3,
+      "compat": "ㄷ",
+      "compatCodepoint": "3137",
+      "codepoint": "1103",
+      "name": "HANGUL CHOSEONG TIKEUT"
+    },
+    {
+      "index": 4,
+      "compat": "ㄸ",
+      "compatCodepoint": "3138",
+      "codepoint": "1104",
+      "name": "HANGUL CHOSEONG SSANGTIKEUT"
+    },
+    {
+      "index": 5,
+      "compat": "ㄹ",
+      "compatCodepoint": "3139",
+      "codepoint": "1105",
+      "name": "HANGUL CHOSEONG RIEUL"
+    },
+    {
+      "index": 6,
+      "compat": "ㅁ",
+      "compatCodepoint": "3141",
+      "codepoint": "1106",
+      "name": "HANGUL CHOSEONG MIEUM"
+    },
+    {
+      "index": 7,
+      "compat": "ㅂ",
+      "compatCodepoint": "3142",
+      "codepoint": "1107",
+      "name": "HANGUL CHOSEONG PIEUP"
+    },
+    {
+      "index": 8,
+      "compat": "ㅃ",
+      "compatCodepoint": "3143",
+      "codepoint": "1108",
+      "name": "HANGUL CHOSEONG SSANGPIEUP"
+    },
+    {
+      "index": 9,
+      "compat": "ㅅ",
+      "compatCodepoint": "3145",
+      "codepoint": "1109",
+      "name": "HANGUL CHOSEONG SIOS"
+    },
+    {
+      "index": 10,
+      "compat": "ㅆ",
+      "compatCodepoint": "3146",
+      "codepoint": "110A",
+      "name": "HANGUL CHOSEONG SSANGSIOS"
+    },
+    {
+      "index": 11,
+      "compat": "ㅇ",
+      "compatCodepoint": "3147",
+      "codepoint": "110B",
+      "name": "HANGUL CHOSEONG IEUNG"
+    },
+    {
+      "index": 12,
+      "compat": "ㅈ",
+      "compatCodepoint": "3148",
+      "codepoint": "110C",
+      "name": "HANGUL CHOSEONG CIEUC"
+    },
+    {
+      "index": 13,
+      "compat": "ㅉ",
+      "compatCodepoint": "3149",
+      "codepoint": "110D",
+      "name": "HANGUL CHOSEONG SSANGCIEUC"
+    },
+    {
+      "index": 14,
+      "compat": "ㅊ",
+      "compatCodepoint": "314A",
+      "codepoint": "110E",
+      "name": "HANGUL CHOSEONG CHIEUCH"
+    },
+    {
+      "index": 15,
+      "compat": "ㅋ",
+      "compatCodepoint": "314B",
+      "codepoint": "110F",
+      "name": "HANGUL CHOSEONG KHIEUKH"
+    },
+    {
+      "index": 16,
+      "compat": "ㅌ",
+      "compatCodepoint": "314C",
+      "codepoint": "1110",
+      "name": "HANGUL CHOSEONG THIEUTH"
+    },
+    {
+      "index": 17,
+      "compat": "ㅍ",
+      "compatCodepoint": "314D",
+      "codepoint": "1111",
+      "name": "HANGUL CHOSEONG PHIEUPH"
+    },
+    {
+      "index": 18,
+      "compat": "ㅎ",
+      "compatCodepoint": "314E",
+      "codepoint": "1112",
+      "name": "HANGUL CHOSEONG HIEUH"
+    }
+  ],
+  "jungseong": [
+    {
+      "index": 0,
+      "compat": "ㅏ",
+      "compatCodepoint": "314F",
+      "codepoint": "1161",
+      "name": "HANGUL JUNGSEONG A",
+      "vowelClass": "vertical"
+    },
+    {
+      "index": 1,
+      "compat": "ㅐ",
+      "compatCodepoint": "3150",
+      "codepoint": "1162",
+      "name": "HANGUL JUNGSEONG AE",
+      "vowelClass": "vertical"
+    },
+    {
+      "index": 2,
+      "compat": "ㅑ",
+      "compatCodepoint": "3151",
+      "codepoint": "1163",
+      "name": "HANGUL JUNGSEONG YA",
+      "vowelClass": "vertical"
+    },
+    {
+      "index": 3,
+      "compat": "ㅒ",
+      "compatCodepoint": "3152",
+      "codepoint": "1164",
+      "name": "HANGUL JUNGSEONG YAE",
+      "vowelClass": "vertical"
+    },
+    {
+      "index": 4,
+      "compat": "ㅓ",
+      "compatCodepoint": "3153",
+      "codepoint": "1165",
+      "name": "HANGUL JUNGSEONG EO",
+      "vowelClass": "vertical"
+    },
+    {
+      "index": 5,
+      "compat": "ㅔ",
+      "compatCodepoint": "3154",
+      "codepoint": "1166",
+      "name": "HANGUL JUNGSEONG E",
+      "vowelClass": "vertical"
+    },
+    {
+      "index": 6,
+      "compat": "ㅕ",
+      "compatCodepoint": "3155",
+      "codepoint": "1167",
+      "name": "HANGUL JUNGSEONG YEO",
+      "vowelClass": "vertical"
+    },
+    {
+      "index": 7,
+      "compat": "ㅖ",
+      "compatCodepoint": "3156",
+      "codepoint": "1168",
+      "name": "HANGUL JUNGSEONG YE",
+      "vowelClass": "vertical"
+    },
+    {
+      "index": 8,
+      "compat": "ㅗ",
+      "compatCodepoint": "3157",
+      "codepoint": "1169",
+      "name": "HANGUL JUNGSEONG O",
+      "vowelClass": "horizontal"
+    },
+    {
+      "index": 9,
+      "compat": "ㅘ",
+      "compatCodepoint": "3158",
+      "codepoint": "116A",
+      "name": "HANGUL JUNGSEONG WA",
+      "vowelClass": "compound"
+    },
+    {
+      "index": 10,
+      "compat": "ㅙ",
+      "compatCodepoint": "3159",
+      "codepoint": "116B",
+      "name": "HANGUL JUNGSEONG WAE",
+      "vowelClass": "compound"
+    },
+    {
+      "index": 11,
+      "compat": "ㅚ",
+      "compatCodepoint": "315A",
+      "codepoint": "116C",
+      "name": "HANGUL JUNGSEONG OE",
+      "vowelClass": "compound"
+    },
+    {
+      "index": 12,
+      "compat": "ㅛ",
+      "compatCodepoint": "315B",
+      "codepoint": "116D",
+      "name": "HANGUL JUNGSEONG YO",
+      "vowelClass": "horizontal"
+    },
+    {
+      "index": 13,
+      "compat": "ㅜ",
+      "compatCodepoint": "315C",
+      "codepoint": "116E",
+      "name": "HANGUL JUNGSEONG U",
+      "vowelClass": "horizontal"
+    },
+    {
+      "index": 14,
+      "compat": "ㅝ",
+      "compatCodepoint": "315D",
+      "codepoint": "116F",
+      "name": "HANGUL JUNGSEONG WEO",
+      "vowelClass": "compound"
+    },
+    {
+      "index": 15,
+      "compat": "ㅞ",
+      "compatCodepoint": "315E",
+      "codepoint": "1170",
+      "name": "HANGUL JUNGSEONG WE",
+      "vowelClass": "compound"
+    },
+    {
+      "index": 16,
+      "compat": "ㅟ",
+      "compatCodepoint": "315F",
+      "codepoint": "1171",
+      "name": "HANGUL JUNGSEONG WI",
+      "vowelClass": "compound"
+    },
+    {
+      "index": 17,
+      "compat": "ㅠ",
+      "compatCodepoint": "3160",
+      "codepoint": "1172",
+      "name": "HANGUL JUNGSEONG YU",
+      "vowelClass": "horizontal"
+    },
+    {
+      "index": 18,
+      "compat": "ㅡ",
+      "compatCodepoint": "3161",
+      "codepoint": "1173",
+      "name": "HANGUL JUNGSEONG EU",
+      "vowelClass": "horizontal"
+    },
+    {
+      "index": 19,
+      "compat": "ㅢ",
+      "compatCodepoint": "3162",
+      "codepoint": "1174",
+      "name": "HANGUL JUNGSEONG YI",
+      "vowelClass": "compound"
+    },
+    {
+      "index": 20,
+      "compat": "ㅣ",
+      "compatCodepoint": "3163",
+      "codepoint": "1175",
+      "name": "HANGUL JUNGSEONG I",
+      "vowelClass": "vertical"
+    }
+  ],
+  "jongseong": [
+    {
+      "index": 0,
+      "compat": "ㄱ",
+      "compatCodepoint": "3131",
+      "codepoint": "11A8",
+      "name": "HANGUL JONGSEONG KIYEOK"
+    },
+    {
+      "index": 1,
+      "compat": "ㄲ",
+      "compatCodepoint": "3132",
+      "codepoint": "11A9",
+      "name": "HANGUL JONGSEONG SSANGKIYEOK"
+    },
+    {
+      "index": 2,
+      "compat": "ㄳ",
+      "compatCodepoint": "3133",
+      "codepoint": "11AA",
+      "name": "HANGUL JONGSEONG KIYEOK-SIOS"
+    },
+    {
+      "index": 3,
+      "compat": "ㄴ",
+      "compatCodepoint": "3134",
+      "codepoint": "11AB",
+      "name": "HANGUL JONGSEONG NIEUN"
+    },
+    {
+      "index": 4,
+      "compat": "ㄵ",
+      "compatCodepoint": "3135",
+      "codepoint": "11AC",
+      "name": "HANGUL JONGSEONG NIEUN-CIEUC"
+    },
+    {
+      "index": 5,
+      "compat": "ㄶ",
+      "compatCodepoint": "3136",
+      "codepoint": "11AD",
+      "name": "HANGUL JONGSEONG NIEUN-HIEUH"
+    },
+    {
+      "index": 6,
+      "compat": "ㄷ",
+      "compatCodepoint": "3137",
+      "codepoint": "11AE",
+      "name": "HANGUL JONGSEONG TIKEUT"
+    },
+    {
+      "index": 7,
+      "compat": "ㄹ",
+      "compatCodepoint": "3139",
+      "codepoint": "11AF",
+      "name": "HANGUL JONGSEONG RIEUL"
+    },
+    {
+      "index": 8,
+      "compat": "ㄺ",
+      "compatCodepoint": "313A",
+      "codepoint": "11B0",
+      "name": "HANGUL JONGSEONG RIEUL-KIYEOK"
+    },
+    {
+      "index": 9,
+      "compat": "ㄻ",
+      "compatCodepoint": "313B",
+      "codepoint": "11B1",
+      "name": "HANGUL JONGSEONG RIEUL-MIEUM"
+    },
+    {
+      "index": 10,
+      "compat": "ㄼ",
+      "compatCodepoint": "313C",
+      "codepoint": "11B2",
+      "name": "HANGUL JONGSEONG RIEUL-PIEUP"
+    },
+    {
+      "index": 11,
+      "compat": "ㄽ",
+      "compatCodepoint": "313D",
+      "codepoint": "11B3",
+      "name": "HANGUL JONGSEONG RIEUL-SIOS"
+    },
+    {
+      "index": 12,
+      "compat": "ㄾ",
+      "compatCodepoint": "313E",
+      "codepoint": "11B4",
+      "name": "HANGUL JONGSEONG RIEUL-THIEUTH"
+    },
+    {
+      "index": 13,
+      "compat": "ㄿ",
+      "compatCodepoint": "313F",
+      "codepoint": "11B5",
+      "name": "HANGUL JONGSEONG RIEUL-PHIEUPH"
+    },
+    {
+      "index": 14,
+      "compat": "ㅀ",
+      "compatCodepoint": "3140",
+      "codepoint": "11B6",
+      "name": "HANGUL JONGSEONG RIEUL-HIEUH"
+    },
+    {
+      "index": 15,
+      "compat": "ㅁ",
+      "compatCodepoint": "3141",
+      "codepoint": "11B7",
+      "name": "HANGUL JONGSEONG MIEUM"
+    },
+    {
+      "index": 16,
+      "compat": "ㅂ",
+      "compatCodepoint": "3142",
+      "codepoint": "11B8",
+      "name": "HANGUL JONGSEONG PIEUP"
+    },
+    {
+      "index": 17,
+      "compat": "ㅄ",
+      "compatCodepoint": "3144",
+      "codepoint": "11B9",
+      "name": "HANGUL JONGSEONG PIEUP-SIOS"
+    },
+    {
+      "index": 18,
+      "compat": "ㅅ",
+      "compatCodepoint": "3145",
+      "codepoint": "11BA",
+      "name": "HANGUL JONGSEONG SIOS"
+    },
+    {
+      "index": 19,
+      "compat": "ㅆ",
+      "compatCodepoint": "3146",
+      "codepoint": "11BB",
+      "name": "HANGUL JONGSEONG SSANGSIOS"
+    },
+    {
+      "index": 20,
+      "compat": "ㅇ",
+      "compatCodepoint": "3147",
+      "codepoint": "11BC",
+      "name": "HANGUL JONGSEONG IEUNG"
+    },
+    {
+      "index": 21,
+      "compat": "ㅈ",
+      "compatCodepoint": "3148",
+      "codepoint": "11BD",
+      "name": "HANGUL JONGSEONG CIEUC"
+    },
+    {
+      "index": 22,
+      "compat": "ㅊ",
+      "compatCodepoint": "314A",
+      "codepoint": "11BE",
+      "name": "HANGUL JONGSEONG CHIEUCH"
+    },
+    {
+      "index": 23,
+      "compat": "ㅋ",
+      "compatCodepoint": "314B",
+      "codepoint": "11BF",
+      "name": "HANGUL JONGSEONG KHIEUKH"
+    },
+    {
+      "index": 24,
+      "compat": "ㅌ",
+      "compatCodepoint": "314C",
+      "codepoint": "11C0",
+      "name": "HANGUL JONGSEONG THIEUTH"
+    },
+    {
+      "index": 25,
+      "compat": "ㅍ",
+      "compatCodepoint": "314D",
+      "codepoint": "11C1",
+      "name": "HANGUL JONGSEONG PHIEUPH"
+    },
+    {
+      "index": 26,
+      "compat": "ㅎ",
+      "compatCodepoint": "314E",
+      "codepoint": "11C2",
+      "name": "HANGUL JONGSEONG HIEUH"
+    }
+  ]
+}

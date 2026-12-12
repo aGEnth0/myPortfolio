@@ -1,0 +1,11 @@
+{
+  "id": "symbols-currency",
+  "name": "통화 기호",
+  "order": 73,
+  "default": false,
+  "category": "symbol",
+  "position": "none",
+  "glyphIdPrefix": "SYM",
+  "description": "원, 유로, 파운드, 엔, 센트. 달러($)는 ASCII 기호에 있습니다.",
+  "characters": "₩€£¥¢"
+}

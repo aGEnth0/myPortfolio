@@ -1,0 +1,16 @@
+{
+  "id": "latin-lower",
+  "name": "영어 소문자",
+  "order": 51,
+  "default": true,
+  "category": "latin",
+  "position": "none",
+  "glyphIdPrefix": "LAT",
+  "description": "a–z",
+  "ranges": [
+    [
+      "0061",
+      "007A"
+    ]
+  ]
+}
